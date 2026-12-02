@@ -182,11 +182,15 @@
           },
           {
             "group": "Validators",
-            "pages": []
+            "pages": [
+              "connect/validators/quickstart"
+            ]
           },
           {
             "group": "Metrics",
-            "pages": []
+            "pages": [
+              "connect/metrics/overview"
+            ]
           },
           {
             "group": "Developers",
@@ -194,7 +198,9 @@
           },
           {
             "group": "Learn",
-            "pages": []
+            "pages": [
+              "connect/learn/architecture"
+            ]
           }
         ]
       }
