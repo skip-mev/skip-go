@@ -13,6 +13,7 @@ type UseSwapExecutionStateParams = {
   isGettingAddressesLoading: boolean;
   isGettingGasRouteAddressesLoading?: boolean;
   isFetchingDestinationBalance: boolean;
+  isExecuting?: boolean;
 };
 
 export function useSwapExecutionState({
@@ -23,6 +24,7 @@ export function useSwapExecutionState({
   gasRouteChainAddresses,
   gasRouteRequiredChainAddresses,
   isGettingGasRouteAddressesLoading: isGettingGasRouteAddressesLoading,
+  isExecuting = false,
 }: UseSwapExecutionStateParams): SwapExecutionState {
   const currentTransaction = useAtomValue(currentTransactionAtom);
   const isGasRouteEnabled = useAtomValue(gasOnReceiveAtom);
@@ -66,7 +68,12 @@ export function useSwapExecutionState({
       return SwapExecutionState.confirmed;
     }
 
-    if (currentTransaction?.status === "pending") {
+    if (
+      currentTransaction?.status === "pending" ||
+      // "incomplete" written by another tab while this tab is still executing would otherwise
+      // fall through to `ready` and show the Confirm button mid-execution.
+      (currentTransaction?.status === "incomplete" && isExecuting)
+    ) {
       return SwapExecutionState.pending;
     }
 
@@ -109,5 +116,6 @@ export function useSwapExecutionState({
     currentTransaction?.status,
     gasRouteChainAddresses,
     showSignaturesRemaining,
+    isExecuting,
   ]);
 }
