@@ -170,6 +170,33 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "Connect",
+        "groups": [
+          {
+            "group": "General",
+            "pages": [
+              "connect/introduction"
+            ]
+          },
+          {
+            "group": "Validators",
+            "pages": []
+          },
+          {
+            "group": "Metrics",
+            "pages": []
+          },
+          {
+            "group": "Developers",
+            "pages": []
+          },
+          {
+            "group": "Learn",
+            "pages": []
+          }
+        ]
       }
     ],
     "global": {
