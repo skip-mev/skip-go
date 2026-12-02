@@ -81,11 +81,7 @@ export const SwapExecutionPage = () => {
   useAtom(gasRouteAddressesAtomEffect);
   useAtom(gasOnReceiveAtomEffect);
 
-  const {
-    mutate: submitExecuteRouteMutation,
-    error,
-    isPending: isExecuting,
-  } = useAtomValue(skipSubmitSwapExecutionAtom);
+  const { mutate: submitExecuteRouteMutation, error } = useAtomValue(skipSubmitSwapExecutionAtom);
 
   const signaturesRemaining = useMemo(() => {
     if (!currentTransaction) return 0;
@@ -107,7 +103,6 @@ export const SwapExecutionPage = () => {
     isGettingAddressesLoading: isGettingAddressesLoading,
     isGettingGasRouteAddressesLoading: isGettingGasRouteAddressesLoading,
     isFetchingDestinationBalance,
-    isExecuting,
   });
   const isSafeToleave = route?.txsRequired === currentTransaction?.transactionDetails.length;
 
@@ -119,7 +114,7 @@ export const SwapExecutionPage = () => {
       !isSafeToleave,
   );
 
-  useHandleTransactionFailed(error as Error, currentTransaction, isExecuting);
+  useHandleTransactionFailed(error as Error, currentTransaction);
   useHandleTransactionTimeout(swapExecutionState);
 
   const firstOperationStatus = useMemo(() => {

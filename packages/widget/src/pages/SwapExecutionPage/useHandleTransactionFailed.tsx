@@ -13,11 +13,7 @@ import { convertTokenAmountToHumanReadableAmount } from "@/utils/crypto";
 
 const DELAY_EXPECTING_TRANSFER_ASSET_RELEASE = 15_000;
 
-export const useHandleTransactionFailed = (
-  error: Error,
-  statusData?: RouteDetails,
-  isExecuting = false,
-) => {
+export const useHandleTransactionFailed = (error: Error, statusData?: RouteDetails) => {
   const setErrorWarning = useSetAtom(errorWarningAtom);
   const setCurrentPage = useSetAtom(currentPageAtom);
   const setSourceAsset = useSetAtom(sourceAssetAtom);
@@ -113,13 +109,7 @@ export const useHandleTransactionFailed = (
   useEffect(() => {
     if (error) {
       handleTransactionFailed();
-    } else if (
-      statusData?.status === "failed" ||
-      // While this tab is still executing, "incomplete" is not a failure: another tab tracking
-      // the route from stored history writes it before tx 2 is broadcast. A real failure shows
-      // up as an execution error, or as "incomplete" that remains after execution ends.
-      (statusData?.status === "incomplete" && !isExecuting)
-    ) {
+    } else if (statusData?.status === "failed" || statusData?.status === "incomplete") {
       const timeout = setTimeout(() => {
         handleTransactionFailed();
       }, DELAY_EXPECTING_TRANSFER_ASSET_RELEASE);
@@ -136,6 +126,5 @@ export const useHandleTransactionFailed = (
     statusData?.status,
     statusData,
     error,
-    isExecuting,
   ]);
 };

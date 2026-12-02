@@ -273,11 +273,9 @@ export const executeAndSubscribeToRouteStatus = async ({
         break;
       }
 
-      // Return, not break: a cancelled subscription must not move on to the
-      // next tx and report the route as "incomplete" from stale data.
       if (isCancelled?.()) {
         console.info(`Polling cancelled for route ${routeId}`);
-        return;
+        break;
       }
 
       try {
@@ -285,8 +283,6 @@ export const executeAndSubscribeToRouteStatus = async ({
           chainId: transaction.chainId,
           txHash: transaction.txHash,
         });
-
-        if (isCancelled?.()) return;
 
         transaction.statusResponse = statusResponse;
 
