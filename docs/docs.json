@@ -254,10 +254,6 @@
   "navbar": {
     "links": [
       {
-        "label": "Skip:Connect",
-        "href": "https://docs.skip.build/connect"
-      },
-      {
         "label": "Research",
         "href": "https://ideas.skip.build"
       },
