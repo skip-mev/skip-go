@@ -184,19 +184,24 @@
             "group": "Validators",
             "pages": [
               "connect/validators/quickstart",
-              "connect/validators/advanced-setups"
+              "connect/validators/advanced-setups",
+              "connect/validators/configuration",
+              "connect/validators/faq"
             ]
           },
           {
             "group": "Metrics",
             "pages": [
               "connect/metrics/overview",
-              "connect/metrics/setup"
+              "connect/metrics/setup",
+              "connect/metrics/oracle-reference"
             ]
           },
           {
             "group": "Developers",
-            "pages": []
+            "pages": [
+              "connect/developers/integration"
+            ]
           },
           {
             "group": "Learn",
