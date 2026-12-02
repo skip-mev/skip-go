@@ -194,13 +194,21 @@
             "pages": [
               "connect/metrics/overview",
               "connect/metrics/setup",
-              "connect/metrics/oracle-reference"
+              "connect/metrics/oracle-reference",
+              "connect/metrics/application-reference"
             ]
           },
           {
             "group": "Developers",
             "pages": [
-              "connect/developers/integration"
+              "connect/developers/integration",
+              "connect/developers/high-level",
+              "connect/developers/connect-sdk",
+              "connect/developers/providers",
+              {
+                "group": "Modules",
+                "pages": []
+              }
             ]
           },
           {
