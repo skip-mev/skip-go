@@ -207,7 +207,9 @@
               "connect/developers/providers",
               {
                 "group": "Modules",
-                "pages": []
+                "pages": [
+                  "connect/developers/modules/marketmap"
+                ]
               }
             ]
           },
