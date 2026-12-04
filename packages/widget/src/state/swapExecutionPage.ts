@@ -13,7 +13,7 @@ import {
 import { atomEffect } from "jotai-effect";
 import {
   currentTransactionAtom,
-  executingRouteDetailsAtom,
+  executionRouteDetailsAtom,
   setTransactionHistoryAtom,
 } from "./history";
 import { ClientOperation, getClientOperations } from "@/utils/clientType";
@@ -194,7 +194,7 @@ export const setSwapExecutionStateAtom = atom(null, (get, set) => {
   });
   set(gasOnReceiveAtom, undefined);
   set(chainAddressesAtom, initialChainAddresses);
-  set(executingRouteDetailsAtom, undefined);
+  set(executionRouteDetailsAtom, undefined);
 
   set(swapExecutionStateAtom, {
     userAddresses: [],
@@ -216,7 +216,7 @@ export const setSwapExecutionStateAtom = atom(null, (get, set) => {
       }
       // Main route only (gas route updates carry mainRouteId); merge like setTransactionHistoryAtom.
       if (routeStatus.mainRouteId === undefined) {
-        set(executingRouteDetailsAtom, (prev) =>
+        set(executionRouteDetailsAtom, (prev) =>
           prev?.id === routeStatus.id ? { ...prev, ...routeStatus } : routeStatus,
         );
       }
