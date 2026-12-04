@@ -214,8 +214,7 @@ export const setSwapExecutionStateAtom = atom(null, (get, set) => {
       if (failedGasRoute) {
         track("gas on receive: fee route failed", { gasRoute: failedGasRoute });
       }
-      // Main route only: gas route updates carry mainRouteId and would replace it.
-      // Merged the same way setTransactionHistoryAtom merges into the stored item.
+      // Main route only (gas route updates carry mainRouteId); merge like setTransactionHistoryAtom.
       if (routeStatus.mainRouteId === undefined) {
         set(executingRouteDetailsAtom, (prev) =>
           prev?.id === routeStatus.id ? { ...prev, ...routeStatus } : routeStatus,
