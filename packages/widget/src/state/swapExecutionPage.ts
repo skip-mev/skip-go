@@ -11,7 +11,11 @@ import {
   walletsAtom,
 } from "./wallets";
 import { atomEffect } from "jotai-effect";
-import { currentTransactionAtom, setTransactionHistoryAtom } from "./history";
+import {
+  currentTransactionAtom,
+  executionRouteDetailsAtom,
+  setTransactionHistoryAtom,
+} from "./history";
 import { ClientOperation, getClientOperations } from "@/utils/clientType";
 import { errorWarningAtom, ErrorWarningType } from "./errorWarning";
 import { isUserRejectedRequestError } from "@/utils/error";
@@ -190,6 +194,7 @@ export const setSwapExecutionStateAtom = atom(null, (get, set) => {
   });
   set(gasOnReceiveAtom, undefined);
   set(chainAddressesAtom, initialChainAddresses);
+  set(executionRouteDetailsAtom, undefined);
 
   set(swapExecutionStateAtom, {
     userAddresses: [],
@@ -208,6 +213,12 @@ export const setSwapExecutionStateAtom = atom(null, (get, set) => {
       );
       if (failedGasRoute) {
         track("gas on receive: fee route failed", { gasRoute: failedGasRoute });
+      }
+      // Main route only (gas route updates carry mainRouteId); merge like setTransactionHistoryAtom.
+      if (routeStatus.mainRouteId === undefined) {
+        set(executionRouteDetailsAtom, (prev) =>
+          prev?.id === routeStatus.id ? { ...prev, ...routeStatus } : routeStatus,
+        );
       }
       set(setTransactionHistoryAtom, routeStatus);
     },

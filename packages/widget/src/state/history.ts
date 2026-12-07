@@ -77,8 +77,15 @@ export const setTransactionHistoryAtom = atom(
   },
 );
 
+// Tab-local route status from this tab's execution; other tabs can overwrite the shared history.
+export const executionRouteDetailsAtom = atom<RouteDetails | undefined>(undefined);
+
 export const currentTransactionAtom = atom((get): RouteDetails | undefined => {
   const { currentTransactionId } = get(swapExecutionStateAtom);
+  const executionRouteDetails = get(executionRouteDetailsAtom);
+  if (executionRouteDetails && executionRouteDetails.id === currentTransactionId) {
+    return executionRouteDetails;
+  }
   const history = get(transactionHistoryAtom);
   return history.find((historyItem) => historyItem.id === currentTransactionId);
 });
