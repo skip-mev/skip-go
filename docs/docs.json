@@ -170,6 +170,57 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "Connect",
+        "groups": [
+          {
+            "group": "General",
+            "pages": [
+              "connect/introduction"
+            ]
+          },
+          {
+            "group": "Validators",
+            "pages": [
+              "connect/validators/quickstart",
+              "connect/validators/advanced-setups",
+              "connect/validators/configuration",
+              "connect/validators/faq"
+            ]
+          },
+          {
+            "group": "Metrics",
+            "pages": [
+              "connect/metrics/overview",
+              "connect/metrics/setup",
+              "connect/metrics/oracle-reference",
+              "connect/metrics/application-reference"
+            ]
+          },
+          {
+            "group": "Developers",
+            "pages": [
+              "connect/developers/integration",
+              "connect/developers/high-level",
+              "connect/developers/connect-sdk",
+              "connect/developers/providers",
+              {
+                "group": "Modules",
+                "pages": [
+                  "connect/developers/modules/marketmap"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Learn",
+            "pages": [
+              "connect/learn/architecture",
+              "connect/learn/security"
+            ]
+          }
+        ]
       }
     ],
     "global": {
@@ -202,10 +253,6 @@
   },
   "navbar": {
     "links": [
-      {
-        "label": "Skip:Connect",
-        "href": "https://docs.skip.build/connect"
-      },
       {
         "label": "Research",
         "href": "https://ideas.skip.build"
