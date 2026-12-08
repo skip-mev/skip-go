@@ -1,5 +1,11 @@
 # @skip-go/client
 
+## 1.7.3
+
+### Patch Changes
+
+- e2245d0: Update chain-registry to 2.0.291, which replaces IRISnet irishub-1 with irishub-2.
+
 ## 1.7.2
 
 ### Patch Changes
