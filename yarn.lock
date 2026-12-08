@@ -919,10 +919,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@chain-registry/types@npm:^2.0.224":
-  version: 2.0.224
-  resolution: "@chain-registry/types@npm:2.0.224"
-  checksum: 2d9024403f59536d9cdedee2f6ed97612a8425a01e9ec99a799adf3cf6eff34ad531efcfaadc18f6afafce30dd84064bf79176ab37988c987966f54b31ce5044
+"@chain-registry/types@npm:^2.0.289":
+  version: 2.0.289
+  resolution: "@chain-registry/types@npm:2.0.289"
+  checksum: 1461d0c8426af888c5f2faa7f18c4823862f0178c120c90a68e5bae95924c37bdf336d91a59ffa89ba2af558a4d580a6bffb0a84ae8a0427925175e09a663571
   languageName: node
   linkType: hard
 
@@ -6713,7 +6713,7 @@ __metadata:
     "@types/keccak": 3.0.4
     bech32: ^2.0.0
     bignumber.js: ^9.1.2
-    chain-registry: ^2.0.224
+    chain-registry: ^2.0.291
     cosmjs-types: ^0.11.0
     eslint-plugin-esm: ^0.8.1
     eslint-plugin-import: ^2.31.0
@@ -6791,7 +6791,7 @@ __metadata:
     bech32: ^2.0.0
     bignumber.js: ^9.1.2
     buffer: ^6.0.3
-    chain-registry: ^2.0.224
+    chain-registry: ^2.0.291
     download: ^8.0.0
     eslint: ^9.9.0
     eslint-config-prettier: ^9.1.0
@@ -13806,12 +13806,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chain-registry@npm:^2.0.224":
-  version: 2.0.224
-  resolution: "chain-registry@npm:2.0.224"
+"chain-registry@npm:^2.0.291":
+  version: 2.0.291
+  resolution: "chain-registry@npm:2.0.291"
   dependencies:
-    "@chain-registry/types": ^2.0.224
-  checksum: 6bca97ecb5c7e252798d699a9680eed7f12994ee16ea0d9e5240cf7ecdc31da81c9ca4e8c5a3d72ad1f66d4747377b2a2bda49886f67c72cc875beb1379f0e2a
+    "@chain-registry/types": ^2.0.289
+  checksum: 01ccc51b3bdadd85aaa7e9baa5b1f177ef8a1025924802d038ac63d42c19082811873ba9cc0314d5c39ae87ae92cc3819d0c2f5d12e1334b629ccc3a0556ffe8
   languageName: node
   linkType: hard
 
