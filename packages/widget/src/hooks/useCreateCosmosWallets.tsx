@@ -99,6 +99,10 @@ export const useCreateCosmosWallets = () => {
               throw new Error("failed to get accounts from wallet");
             }
 
+            if (chainIdToConnect && !response.accounts[chainIdToConnect]) {
+              throw new Error(`Wallet did not approve ${chainIdToConnect}`);
+            }
+
             if (sourceAsset === undefined) {
               setDefaultSourceAsset(ChainType.Cosmos);
             }
@@ -219,6 +223,11 @@ export const useCreateCosmosWallets = () => {
 
               throw new Error("connect wallet");
             } catch (_error) {
+              // graz connect() disconnects the current WalletConnect session, so read from it instead
+              if (isWC && cosmosWallet?.walletName === wallet && chainId) {
+                const address = (await getWallet(wallet).getKey(chainId)).bech32Address;
+                return { address };
+              }
               return connectWallet({ chainIdToConnect: chainId });
             }
           },
@@ -300,7 +309,9 @@ export const getInitialChainIds = (wallet: WalletType) => {
   const isWC = isWalletConnect(wallet);
   const mobile = isMobile();
 
-  if (isWC) return keplrMainnetChainIdsInitialConnect.filter((chainId) => chainId !== "wormchain");
+  // WalletConnect can't add chains to an existing session, so request every chain up front.
+  // graz >= 0.7 connects with whatever subset the wallet approves.
+  if (isWC) return mainnetChains.map((chain) => chain.chainId);
 
   switch (wallet) {
     case WalletType.OKX:
