@@ -34,11 +34,11 @@ import {
   sepolia,
   forma,
 } from "wagmi/chains";
-import { defineChain } from "viem";
+import { type Chain, defineChain } from "viem";
 import { walletConnect } from "wagmi/connectors";
 import { isBrowser } from "@/utils/os";
 
-export const formaTestnet = defineChain({
+export const formaTestnet: Chain = defineChain({
   id: 984_123,
   name: "Forma Testnet",
   nativeCurrency: {
@@ -61,7 +61,7 @@ export const formaTestnet = defineChain({
   testnet: true,
 });
 
-export const zigchain = defineChain({
+export const zigchain: Chain = defineChain({
   id: 944,
   name: "ZIGChain",
   nativeCurrency: { name: "ZIG", symbol: "ZIG", decimals: 18 },
@@ -73,7 +73,7 @@ export const zigchain = defineChain({
   },
 });
 
-export const zigchainTestnet = defineChain({
+export const zigchainTestnet: Chain = defineChain({
   id: 2061,
   name: "ZIGChain Testnet",
   nativeCurrency: { name: "ZIG", symbol: "ZIG", decimals: 18 },
