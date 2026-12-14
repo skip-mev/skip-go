@@ -100,7 +100,8 @@
               "eureka/integration-guide",
               "eureka/custom-erc20-integration",
               "eureka/security-properties",
-              "eureka/contract-addresses"
+              "eureka/contract-addresses",
+              "eureka/eureka-pause"
             ]
           },
           {
