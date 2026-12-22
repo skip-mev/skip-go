@@ -1,5 +1,11 @@
 # @skip-go/client
 
+## 1.7.6
+
+### Patch Changes
+
+- 3b69b43: Remove Blast and Blast Sepolia from supported EVM chains
+
 ## 1.7.5
 
 ### Patch Changes
