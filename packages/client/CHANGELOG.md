@@ -1,5 +1,11 @@
 # @skip-go/client
 
+## 1.7.5
+
+### Patch Changes
+
+- a5f00ed: Fix pubkey type for secp256k1 accounts on Ethermint chains that accept both key types (e.g. ZIGChain)
+
 ## 1.7.4
 
 ### Patch Changes
