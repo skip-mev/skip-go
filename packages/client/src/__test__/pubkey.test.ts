@@ -43,4 +43,11 @@ describe("makePubkeyAnyFromAccount", () => {
       "/injective.crypto.v1beta1.ethsecp256k1.PubKey",
     );
   });
+
+  it("uses initia ethsecp256k1 on initia", async () => {
+    const { ethAccount } = await makeAccounts("init");
+    expect(makePubkeyAnyFromAccount(ethAccount, "interwoven-1").typeUrl).toBe(
+      "/initia.crypto.v1beta1.ethsecp256k1.PubKey",
+    );
+  });
 });
