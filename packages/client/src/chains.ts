@@ -7,11 +7,12 @@ const retiredChainIds = new Set([
 ]);
 
 const activeChainRegistryChains = chainRegistryChains.filter(
-  (chain) => !retiredChainIds.has(chain.chainId),
+  (chain) => chain.chainId && !retiredChainIds.has(chain.chainId),
 );
 
 const SOLANA_CHAIN: Chain = {
   chainName: "solana",
+  status: "live",
   chainId: "solana",
   prettyName: "Solana",
   networkType: "mainnet",
