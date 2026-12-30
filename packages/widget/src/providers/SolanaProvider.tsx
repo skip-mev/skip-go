@@ -3,10 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 
 import { solanaWallets } from "@/constants/solana";
 import { WalletAdapter, WalletAdapterNetwork } from "@solana/wallet-adapter-base";
+import { walletConnectProjectIdAtom } from "@/state/wallets";
+import { useAtomValue } from "jotai";
 
 export const SolanaProvider = ({ children }: { children: React.ReactNode }) => {
+  const walletConnectProjectId = useAtomValue(walletConnectProjectIdAtom);
   const query = useQuery({
-    queryKey: ["solanaWallets"],
+    queryKey: ["solanaWallets", walletConnectProjectId],
     queryFn: async () => {
       const wallets: WalletAdapter[] = [...solanaWallets];
       // Ensure the WalletConnect wallet adapter is added only once
@@ -16,7 +19,7 @@ export const SolanaProvider = ({ children }: { children: React.ReactNode }) => {
           new WalletConnectWalletAdapter({
             network: WalletAdapterNetwork.Mainnet,
             options: {
-              projectId: "ff1b9e9bd6329cfb07642bd7f4d11a8c",
+              projectId: walletConnectProjectId,
               customStoragePrefix: "skip-go-solana",
             },
           }),

@@ -1,0 +1,3 @@
+export const DEFAULT_WALLET_CONNECT_PROJECT_ID = "74b80603e9ca81fb1768ae1ad53bd0e5";
+
+export const DEFAULT_WALLET_CONNECT_APP_NAME = "Skip Go";

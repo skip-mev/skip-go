@@ -3,6 +3,10 @@ import { SignClientTypes } from "@walletconnect/types";
 import { WalletConnectModalConfig } from "@walletconnect/modal";
 import { ChainType, SignerGetters } from "@skip-go/client";
 import { atomWithStorageNoCrossTabSync } from "@/utils/storage";
+import {
+  DEFAULT_WALLET_CONNECT_APP_NAME,
+  DEFAULT_WALLET_CONNECT_PROJECT_ID,
+} from "@/constants/walletConnect";
 
 export type WalletConnectMetaData = {
   name: string;
@@ -54,10 +58,14 @@ export type WalletConnect = {
 
 export const walletConnectAtom = atom<WalletConnect>({
   options: {
-    projectId: "ff1b9e9bd6329cfb07642bd7f4d11a8c",
-    name: "Skip Go",
+    projectId: DEFAULT_WALLET_CONNECT_PROJECT_ID,
+    name: DEFAULT_WALLET_CONNECT_APP_NAME,
   },
 });
+
+export const walletConnectProjectIdAtom = atom(
+  (get) => get(walletConnectAtom).options?.projectId ?? DEFAULT_WALLET_CONNECT_PROJECT_ID,
+);
 
 export const evmWalletAtom = atom<WalletState>();
 export const cosmosWalletAtom = atom<WalletState>();
