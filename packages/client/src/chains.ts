@@ -7,11 +7,12 @@ const retiredChainIds = new Set([
 ]);
 
 const activeChainRegistryChains = chainRegistryChains.filter(
-  (chain) => !retiredChainIds.has(chain.chainId),
+  (chain) => chain.chainId && !retiredChainIds.has(chain.chainId),
 );
 
 const SOLANA_CHAIN: Chain = {
   chainName: "solana",
+  status: "live",
   chainId: "solana",
   prettyName: "Solana",
   networkType: "mainnet",
@@ -70,27 +71,6 @@ const newChains = additionalChains.filter(
 export function chains(): Chain[] {
   return [...(activeChainRegistryChains as Chain[]), ...newChains];
 }
-
-export const getIsEthermint = (chainId: string) => {
-  const chain = chains().find((c) => c.chainId === chainId);
-  if(chain?.chainId?.includes("injective")) return true;
-  if (!chain) return false;
-  const keyAlgos = chain.keyAlgos;
-  const extraCodecs = chain.extraCodecs;
-  return (
-    Boolean(keyAlgos?.includes("ethsecp256k1")) ||
-    Boolean(extraCodecs?.includes("ethermint"))
-  );
-};
-
-export const getIsInitia = (chainId: string) => {
-  const chain = chains().find((c) => c.chainId === chainId);
-  if (!chain) return false;
-  const keyAlgos = chain.keyAlgos;
-
-  // @ts-expect-error - initia chain have special key algo in the initia-registry
-  return Boolean(keyAlgos?.includes("initia_ethsecp256k1"));
-};
 
 export async function findFirstWorkingEndpoint(
   endpoints: string[],
