@@ -4,7 +4,7 @@ import { encodePubkey as cosmEncodePubkey } from "@cosmjs/proto-signing";
 import { PubKey } from "cosmjs-types/cosmos/crypto/secp256k1/keys";
 import { Any } from "cosmjs-types/google/protobuf/any";
 import type { AccountData } from "./signer";
-import { getIsEthermint, getIsInitia } from "src/chains";
+import { chains } from "src/chains";
 
 function isCosmosSecp256k1Account(account: AccountData): boolean {
   try {
@@ -28,14 +28,25 @@ export function makePubkeyAnyFromAccount(account: AccountData, chainId: string):
   if (isCosmosSecp256k1Account(account)) {
     return cosmEncodePubkey(encodeSecp256k1Pubkey(account.pubkey));
   }
-  if (chainId.includes("injective")) {
+  const chain = chains().find((c) => c.chainId === chainId);
+  const extraCodecs: string[] = chain?.extraCodecs ?? [];
+  const keyAlgos: string[] = chain?.keyAlgos ?? [];
+
+  if (extraCodecs.includes("injective")) {
     return ethPubkeyAny(account.pubkey, "/injective.crypto.v1beta1.ethsecp256k1.PubKey");
   }
-  if (getIsEthermint(chainId)) {
+  if (keyAlgos.includes("initia_ethsecp256k1")) {
+    return ethPubkeyAny(account.pubkey, "/initia.crypto.v1beta1.ethsecp256k1.PubKey");
+  }
+
+  if (extraCodecs.includes("ethermint")) {
     return ethPubkeyAny(account.pubkey, "/ethermint.crypto.v1.ethsecp256k1.PubKey");
   }
-  if (getIsInitia(chainId)) {
-    return ethPubkeyAny(account.pubkey, "/initia.crypto.v1beta1.ethsecp256k1.PubKey");
+  if (extraCodecs.includes("cosmos_evm")) {
+    return ethPubkeyAny(account.pubkey, "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey");
+  }
+  if (keyAlgos.includes("ethsecp256k1")) {
+    return ethPubkeyAny(account.pubkey, "/ethermint.crypto.v1.ethsecp256k1.PubKey");
   }
   return cosmEncodePubkey(encodeSecp256k1Pubkey(account.pubkey));
 }
