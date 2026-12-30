@@ -60,7 +60,7 @@ Each chain ecosystem has a dedicated provider that wraps the widget tree.
 ### Cosmos — `CosmosProvider.tsx`
 - **Library**: `graz` (`GrazProvider`)
 - **Chains**: `mainnetChains` or `testnetChains` from constants, selected via `onlyTestnetsAtom`
-- **WalletConnect**: Configured from `walletConnectAtom` (default project ID: `ff1b9e9bd6329cfb07642bd7f4d11a8c`)
+- **WalletConnect**: Configured from `walletConnectAtom` and used by Cosmos (graz), EVM (wagmi) and Solana. Default project ID: `DEFAULT_WALLET_CONNECT_PROJECT_ID` in `src/constants/walletConnect.ts`
 - **Settings**: Auto-reconnect enabled, `preferNoSetFee: true`, `disableBalanceCheck: true`
 - **Special**: Iframe support for DAODAO origins (`daodao.zone`)
 

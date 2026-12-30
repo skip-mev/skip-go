@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { defaultBorderRadius, defaultTheme, lightTheme, Theme } from "./theme";
 import { useAtomValue, useSetAtom } from "jotai";
+import { useHydrateAtoms } from "jotai/utils";
 import {
   skipClientConfigAtom,
   themeAtom,
@@ -50,6 +51,7 @@ export const useInitWidget = (props: WidgetProps = {}) => {
   const setFilterOutUnlessUserHasBalanceAtom = useSetAtom(filterOutUnlessUserHasBalanceAtom);
   const setOnlyTestnets = useSetAtom(onlyTestnetsAtom);
   const setWalletConnect = useSetAtom(walletConnectAtom);
+  useHydrateAtoms(new Map(props.walletConnect ? [[walletConnectAtom, props.walletConnect]] : []));
   const setCallbacks = useSetAtom(callbacksAtom);
   const setSimulateTx = useSetAtom(simulateTxAtom);
   const setBatchSignTxs = useSetAtom(batchSignTxsAtom);
